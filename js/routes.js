@@ -2,6 +2,7 @@ import Mustache from "./mustache.js";
 import processOpnFrmData from "./addOpinion.js";
 
 const ARTICLES_PER_PAGE = 20;
+const SERVER_URL = "https://wt.kpi.fei.tuke.sk/api";
 
 export default [
     {
@@ -29,8 +30,7 @@ export default [
             document.getElementById(targetElm).innerHTML =
                 document.getElementById("template-addOpinion").innerHTML;
 
-            document.getElementById("opnFrm").onsubmit =
-                processOpnFrmData;
+            document.getElementById("opnFrm").onsubmit = processOpnFrmData;
         }
     }
 ];
@@ -39,9 +39,7 @@ function createHtml4opinions(targetElm) {
     let opinions = [];
 
     try {
-        opinions = JSON.parse(
-            localStorage.getItem("laLigaOpinions")
-        ) || [];
+        opinions = JSON.parse(localStorage.getItem("laLigaOpinions")) || [];
     } catch (error) {
         opinions = [];
     }
@@ -54,58 +52,53 @@ function createHtml4opinions(targetElm) {
             : "I will not return to this page."
     }));
 
-    document.getElementById(targetElm).innerHTML =
-        Mustache.render(
-            document.getElementById("template-opinions").innerHTML,
-            opinions
-        );
+    document.getElementById(targetElm).innerHTML = Mustache.render(
+        document.getElementById("template-opinions").innerHTML,
+        opinions
+    );
 }
 
-function fetchAndDisplayArticles(targetElm) {
-    const hashParts = window.location.hash.split("/");
-    const max = 10;
-    const offset = Math.max(0, Number(hashParts[1]) || 0);
+function fetchAndDisplayArticles(targetElm, offsetFromHash) {
+    const offset = Math.max(0, Number(offsetFromHash) || 0);
+    const url = `${SERVER_URL}/article?max=${ARTICLES_PER_PAGE}&offset=${offset}`;
 
     const xhr = new XMLHttpRequest();
-    xhr.open("GET", "https://raw.githubusercontent.com/Nomex2008/json-for-Blog/refs/heads/main/articles.json", true);
 
-    xhr.onload = function () {
-        if (xhr.status >= 200 && xhr.status < 300) {
+    xhr.addEventListener("load", function () {
+        if (this.status === 200) {
             try {
-                const data = JSON.parse(xhr.responseText);
-                const allArticles = data.articles;
-
-                const articles = allArticles.slice(offset, offset + max);
-                const totalCount = allArticles.length;
+                const data = JSON.parse(this.responseText);
+                const totalCount = data.meta.totalCount;
 
                 const viewData = {
-                    articles: articles,
+                    articles: data.articles,
                     previousPage: offset > 0,
-                    previousOffset: Math.max(0, offset - max),
-                    nextPage: offset + max < totalCount,
-                    nextOffset: offset + max
+                    previousOffset: Math.max(0, offset - ARTICLES_PER_PAGE),
+                    nextPage: offset + ARTICLES_PER_PAGE < totalCount,
+                    nextOffset: offset + ARTICLES_PER_PAGE
                 };
 
-                document.getElementById(targetElm).innerHTML =
-                    Mustache.render(
-                        document.getElementById("template-articles").innerHTML,
-                        viewData
-                    );
+                document.getElementById(targetElm).innerHTML = Mustache.render(
+                    document.getElementById("template-articles").innerHTML,
+                    viewData
+                );
             } catch (error) {
                 showArticlesError(targetElm, error.message);
             }
         } else {
-            showArticlesError(targetElm, "HTTP " + xhr.status);
+            showArticlesError(targetElm, `Server answered with ${this.status}: ${this.statusText}`);
         }
-    };
+    });
 
-    xhr.onerror = function () {
-        showArticlesError(targetElm, "Network error");
-    };
+    xhr.addEventListener("error", () => showArticlesError(targetElm, "Network error"));
 
+    xhr.open("GET", url, true);
     xhr.send();
 }
-function showArticlesError(targetElm) {
-    document.getElementById(targetElm).innerHTML =
-        document.getElementById("template-articles-error").innerHTML;
+
+function showArticlesError(targetElm, errMessage) {
+    document.getElementById(targetElm).innerHTML = Mustache.render(
+        document.getElementById("template-articles-error").innerHTML,
+        { errMessage }
+    );
 }
