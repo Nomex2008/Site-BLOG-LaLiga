@@ -108,8 +108,17 @@
                 </h3>
 
                 {{#description}}
-                <p class="main-text">{{description}}</p>
+                <p class="main-text"><em>{{description}}</em></p>
                 {{/description}}
+
+                {{#imageLink}}
+                <figure>
+                    <img src="{{imageLink}}" alt="{{title}}">
+                </figure>
+                {{/imageLink}}
+
+                <div class="main-text">{{{content}}}</div>
+
 
                 <p class="main-text">Author: {{author}}</p>
             </article>
@@ -225,7 +234,7 @@
                             <button type="submit">Send comment</button>
                             <a
                                 class="linkAsButton"
-                                href="#article/{{id}}/{{../listOffset}}/{{../totalCount}}/0"
+                                href="#article/{{id}}/{{listOffset}}/{{totalCount}}/0"
                             >Cancel</a>
                         </div>
                     </form>

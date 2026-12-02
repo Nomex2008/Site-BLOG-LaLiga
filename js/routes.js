@@ -1,4 +1,3 @@
-
 import Mustache from "./mustache.js";
 import processOpnFrmData from "./addOpinion.js";
 import ArticleFormsHandler from "./articleFormsHandler.js";
@@ -109,10 +108,7 @@ function createHtml4opinions(targetElm) {
 
 /* -------------------- ARTICLES LIST -------------------- */
 
-function fetchAndDisplayArticles(
-    targetElm,
-    offsetFromHash
-) {
+function fetchAndDisplayArticles(targetElm, offsetFromHash) {
     const offset = Math.max(0, Number(offsetFromHash) || 0);
 
     const url =
@@ -123,46 +119,83 @@ function fetchAndDisplayArticles(
     xhr.open("GET", url, true);
 
     xhr.onload = function () {
-        if (xhr.status >= 200 && xhr.status < 300) {
-            try {
-                const data = parseResponse(xhr);
-                const articles = data.articles || [];
-                const totalCount =
-                    Number(data.meta?.totalCount) || 0;
-
-                const viewData = {
-                    articles: articles.map((article) => ({
-                        ...article,
-                        detailLink:
-                            `#article/${article.id}/${offset}/${totalCount}/0`,
-                        description: article.description ||
-                            (article.content
-                                ? article.content.substring(0, 180)
-                                : "")
-                    })),
-                    previousPage: offset > 0,
-                    previousOffset: Math.max(
-                        0,
-                        offset - ARTICLES_PER_PAGE
-                    ),
-                    nextPage: offset + articles.length < totalCount,
-                    nextOffset: offset + ARTICLES_PER_PAGE
-                };
-
-                document.getElementById(targetElm).innerHTML =
-                    Mustache.render(
-                        document.getElementById("template-articles").innerHTML,
-                        viewData
-                    );
-            } catch (error) {
-                showArticlesError(targetElm, error.message);
-            }
-        } else {
+        if (xhr.status < 200 || xhr.status >= 300) {
             showArticlesError(
                 targetElm,
                 `Could not load articles. HTTP ${xhr.status}`
             );
+            return;
         }
+
+        let data;
+
+        try {
+            data = parseResponse(xhr);
+        } catch (error) {
+            showArticlesError(targetElm, "Invalid response from the server.");
+            return;
+        }
+
+        const articles = data.articles || [];
+        const totalCount = Number(data.meta?.totalCount) || 0;
+
+        if (articles.length === 0) {
+            renderArticlesList(targetElm, [], offset, totalCount);
+            return;
+        }
+
+        /*
+         * The list endpoint does not return "content".
+         * Request each article separately (GET /article/:id)
+         * and render the list after all requests finish.
+         */
+        const articlesWithContent = articles.map((article) => ({
+            ...article,
+            content: ""
+        }));
+
+        let completedRequests = 0;
+
+        const requestFinished = () => {
+            completedRequests++;
+
+            if (completedRequests === articles.length) {
+                renderArticlesList(
+                    targetElm,
+                    articlesWithContent,
+                    offset,
+                    totalCount
+                );
+            }
+        };
+
+        articles.forEach((article, index) => {
+            const detailXhr = new XMLHttpRequest();
+
+            detailXhr.open(
+                "GET",
+                `${API_BASE_URL}/${encodeURIComponent(article.id)}`,
+                true
+            );
+
+            detailXhr.onload = function () {
+                if (detailXhr.status >= 200 && detailXhr.status < 300) {
+                    try {
+                        const fullArticle = parseResponse(detailXhr);
+                        articlesWithContent[index].content =
+                            fullArticle.content || "";
+                    } catch (error) {
+                        // Leave content empty for this article.
+                    }
+                }
+
+                requestFinished();
+            };
+
+            detailXhr.onerror = requestFinished;
+
+            detailXhr.send();
+        });
     };
 
     xhr.onerror = function () {
@@ -170,6 +203,27 @@ function fetchAndDisplayArticles(
     };
 
     xhr.send();
+}
+
+function renderArticlesList(targetElm, articles, offset, totalCount) {
+    const viewData = {
+        articles: articles.map((article) => ({
+            ...article,
+            detailLink: `#article/${article.id}/${offset}/${totalCount}/0`
+        })),
+
+        previousPage: offset > 0,
+        previousOffset: Math.max(0, offset - ARTICLES_PER_PAGE),
+
+        nextPage: offset + articles.length < totalCount,
+        nextOffset: offset + ARTICLES_PER_PAGE
+    };
+
+    document.getElementById(targetElm).innerHTML =
+        Mustache.render(
+            document.getElementById("template-articles").innerHTML,
+            viewData
+        );
 }
 
 /* -------------------- ARTICLE AND COMMENTS -------------------- */
