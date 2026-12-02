@@ -8,3 +8,15 @@ after that connect to TUKE VPN and to the API server by
 3. cd /var/www/la-liga-backend
 4. node server.js
 and after that server is ready
+
+or you can start server for long time by
+1. ssh root@vra-ubuntu-server-0657.virtual.cloud.tuke.sk
+2. password
+3. cd /var/www/la-liga-backend
+4. nohup node server.js > server.log 2>&1 &
+
+and if server start by second method you can stop it by 
+1. ssh root@vra-ubuntu-server-0657.virtual.cloud.tuke.sk
+2. password
+3. cd /var/www/la-liga-backend
+4. pkill -f "node server.js"
