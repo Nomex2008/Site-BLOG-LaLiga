@@ -189,6 +189,37 @@ h1.header {
     transform: scale(1.1);
 }
 
+/* Google Sign-In */
+.google-auth {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 1rem;
+}
+
+.google-auth p {
+    margin: 0;
+}
+
+#google-signout {
+    padding: .3rem .9rem;
+    border: none;
+    border-radius: 1rem;
+    background-color: #ff4b44;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+#google-signout:hover {
+    background-color: #d63a34;
+}
+
+[hidden] {
+    display: none !important;
+}
+
 /* main */
 
 .main {

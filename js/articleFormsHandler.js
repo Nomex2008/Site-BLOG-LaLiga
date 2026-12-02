@@ -39,20 +39,14 @@ export default class ArticleFormsHandler {
         }
 
         if (Number(articleId) >= 0) {
-            // Edit an existing article (author stays as it was).
+            // Edit an existing article.
             this.articleId = articleId;
             this.offset = offset;
             this.totalCount = totalCount;
 
             artForm.onsubmit = (event) => this.processArtEditFrmData(event);
         } else {
-            // Insert a new article: prefill author from Google sign-in.
-            const authorField = this.formElements.namedItem("author");
-
-            if (authorField && !authorField.value && window.currentGoogleUser?.name) {
-                authorField.value = window.currentGoogleUser.name;
-            }
-
+            // Insert a new article (author is filled by googleSignIn.js).
             artForm.onsubmit = (event) => this.processArtInsertFrmData(event);
         }
     }
