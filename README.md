@@ -20,3 +20,5 @@ and if server start by second method you can stop it by
 2. password
 3. cd /var/www/la-liga-backend
 4. pkill -f "node server.js"
+
+5. and start the web on http://localhost:5500/#articles(for google log in)
