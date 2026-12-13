@@ -530,7 +530,6 @@ a {
     justify-content: center;
     gap: .4rem;
     padding: .75rem 1.5rem;
-    border: 1px solid var(--color-accent);
     border-radius: var(--radius-pill);
     background-color: var(--color-accent);
     color: white;
@@ -547,7 +546,6 @@ a {
 
 .button:hover {
     background-color: var(--color-accent-hover);
-    border-color: var(--color-accent-hover);
 }
 
 .button-ghost,
