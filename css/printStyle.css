@@ -316,3 +316,15 @@ h1.header {
         margin-top: 0rem;
     }
 }
+
+/* redesign: hide interactive parts when printing */
+
+.background,
+.header-nav,
+.header-auth,
+.header-burger,
+.hero-buttons,
+.article-actions,
+.pagination {
+    display: none !important;
+}

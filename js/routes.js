@@ -1,6 +1,7 @@
 import Mustache from "./mustache.js";
 import processOpnFrmData from "./addOpinion.js";
 import ArticleFormsHandler from "./articleFormsHandler.js";
+import { renderLoginPage } from "./googleSignIn.js";
 
 const API_SERVER_URL  = "http://147.232.205.46:3000";
 const API_BASE_URL = `${API_SERVER_URL}/article`;
@@ -51,6 +52,11 @@ export default [
         getTemplate: createHtml4opinions
     },
     {
+        hash: "login",
+        target: "router-view",
+        getTemplate: renderLoginPage
+    },
+    {
         hash: "addOpinion",
         target: "router-view",
         getTemplate: (targetElm) => {
@@ -62,6 +68,25 @@ export default [
         }
     }
 ];
+
+/* helpers for the article design */
+
+function authorInitial(author) {
+    return String(author || "?").trim().charAt(0).toUpperCase() || "?";
+}
+
+function formatDate(dateString) {
+    if (!dateString) return "";
+
+    const date = new Date(String(dateString).replace(" ", "T"));
+    if (Number.isNaN(date.getTime())) return "";
+
+    return date.toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+    });
+}
 
 function parseResponse(xhr) {
     return xhr.responseText ? JSON.parse(xhr.responseText) : {};
@@ -209,6 +234,8 @@ function renderArticlesList(targetElm, articles, offset, totalCount) {
     const viewData = {
         articles: articles.map((article) => ({
             ...article,
+            authorInitial: authorInitial(article.author),
+            dateFormatted: formatDate(article.dateCreated),
             detailLink: `#article/${article.id}/${offset}/${totalCount}/0`
         })),
 
@@ -316,13 +343,21 @@ function fetchCommentsAndRender(
             const comments = data.comments || [];
             const commentsTotal = Number(data.meta?.totalCount) || 0;
 
-            const visibleTags = Array.isArray(article.tags)
-                ? article.tags.filter((tag) => tag !== BLOG_TAG).join(", ")
-                : (article.tags || "");
+            const tagList = (Array.isArray(article.tags)
+                ? article.tags
+                : String(article.tags || "").split(","))
+                .map((tag) => String(tag).trim())
+                .filter((tag) => tag && tag !== BLOG_TAG);
 
             const viewData = {
                 ...article,
-                tags: visibleTags,
+                tags: tagList.join(", "),
+                tagList,
+                hasTags: tagList.length > 0,
+                authorInitial: authorInitial(article.author),
+                dateFormatted: formatDate(article.dateCreated),
+                listOffset,
+                totalCount,
                 content: article.content || article.description || "",
                 backLink: `#articles/${listOffset}`,
                 editLink:

@@ -2,13 +2,16 @@ const GOOGLE_CLIENT_ID = "560584095186-fcd3o89u0j9v93foh1bsqvedrqn1s4v2.apps.goo
 const STORAGE_KEY = "laLigaGoogleUser";
 
 const AUTHOR_FIELDS = {
-    author: "name",         
-    commentAuthor: "name", 
-    nameElm: "name",     
-    email: "email"       
+    author: "name",
+    commentAuthor: "name",
+    nameElm: "name",
+    email: "email"
 };
 
 window.currentGoogleUser = loadStoredUser();
+
+let googleReady = null;          // Promise, resolved when the Google script is initialised
+let returnHash = "#articles";    // where "Continue" on the login page leads
 
 function loadStoredUser() {
     try {
@@ -48,19 +51,67 @@ function watchRenderedForms() {
 
 /* -------------------- UI -------------------- */
 
+function setAvatar(elementId, user) {
+    const avatar = document.getElementById(elementId);
+    if (!avatar || !user) return;
+
+    avatar.textContent = "";
+
+    if (user.picture) {
+        const img = document.createElement("img");
+        img.src = user.picture;
+        img.alt = "";
+        img.referrerPolicy = "no-referrer";
+        img.onerror = () => { avatar.textContent = initials(user.name); };
+        avatar.appendChild(img);
+    } else {
+        avatar.textContent = initials(user.name);
+    }
+}
+
+function initials(name) {
+    return String(name || "?")
+        .split(" ")
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((part) => part[0])
+        .join("");
+}
+
+function setText(elementId, text) {
+    const element = document.getElementById(elementId);
+    if (element) element.textContent = text;
+}
+
+function setHidden(elementId, hidden) {
+    const element = document.getElementById(elementId);
+    if (element) element.hidden = hidden;
+}
+
 function updateAuthUi() {
     const user = window.currentGoogleUser;
-    const status = document.getElementById("google-user-status");
-    const signInBox = document.getElementById("google-signin");
-    const signOutBtn = document.getElementById("google-signout");
 
-    if (status) {
-        status.textContent = user
-            ? `Signed in as ${user.name}`
-            : "You are not signed in.";
+    // header
+    setHidden("header-login", Boolean(user));
+    setHidden("header-user", !user);
+
+    if (user) {
+        setText("header-user-name", user.name);
+        setAvatar("header-user-avatar", user);
     }
-    if (signInBox) signInBox.hidden = Boolean(user);
-    if (signOutBtn) signOutBtn.hidden = !user;
+
+    // login page (exists only when #login is open)
+    setHidden("login-signed-out", Boolean(user));
+    setHidden("login-signed-in", !user);
+
+    if (user) {
+        setText("login-user-name", user.name);
+        setText("login-user-email", user.email);
+        setAvatar("login-user-avatar", user);
+    }
+
+    const continueLink = document.getElementById("login-continue");
+    if (continueLink) continueLink.href = returnHash;
 }
 
 /* -------------------- sign in / sign out -------------------- */
@@ -77,7 +128,8 @@ function handleCredentialResponse(response) {
 
         window.currentGoogleUser = {
             name: data.name || `${data.given_name || ""} ${data.family_name || ""}`.trim(),
-            email: data.email || ""
+            email: data.email || "",
+            picture: data.picture || ""
         };
 
         sessionStorage.setItem(STORAGE_KEY, JSON.stringify(window.currentGoogleUser));
@@ -86,7 +138,7 @@ function handleCredentialResponse(response) {
         fillAuthorFields(); // a form may already be open
     } catch (error) {
         console.error("Could not read Google user data:", error);
-        window.alert("Google sign-in failed. Please try again.");
+        setText("google-user-status", "Google sign-in failed. Please try again.");
     }
 }
 
@@ -98,6 +150,9 @@ function signOut() {
     window.currentGoogleUser = null;
     sessionStorage.removeItem(STORAGE_KEY);
     updateAuthUi();
+
+    // the Google button must be drawn again on the login page
+    renderGoogleButton();
 }
 
 function loadGoogleScript() {
@@ -117,38 +172,72 @@ function loadGoogleScript() {
     });
 }
 
-export async function initGoogleSignIn() {
-    const signInBox = document.getElementById("google-signin");
+function renderGoogleButton() {
+    if (!googleReady) return;
+
+    googleReady
+        .then(() => {
+            const signInBox = document.getElementById("google-signin");
+            if (!signInBox) return;
+
+            signInBox.innerHTML = "";
+            window.google.accounts.id.renderButton(signInBox, {
+                type: "standard",
+                theme: "filled_black",
+                size: "large",
+                shape: "pill",
+                text: "continue_with",
+                logo_alignment: "left",
+                width: 280
+            });
+        })
+        .catch((error) => {
+            console.error(error);
+            setText("google-user-status", "Google Sign-In could not be loaded.");
+        });
+}
+
+/* -------------------- login page (route #login) -------------------- */
+
+export function renderLoginPage(targetElm) {
+    document.getElementById(targetElm).innerHTML =
+        document.getElementById("template-login").innerHTML;
+
+    document.getElementById("login-signout")?.addEventListener("click", signOut);
+
+    updateAuthUi();
+    renderGoogleButton();
+}
+
+/* -------------------- start -------------------- */
+
+export function initGoogleSignIn() {
     const signOutBtn = document.getElementById("google-signout");
 
-    if (!signInBox || !signOutBtn) {
-        console.error("Google Sign-In elements were not found in index.html.");
-        return;
+    if (signOutBtn) {
+        signOutBtn.addEventListener("click", signOut);
     }
 
-    signOutBtn.addEventListener("click", signOut);
+    // remember the last page before #login, "Continue" goes back there
+    window.addEventListener("hashchange", (event) => {
+        const oldHash = new URL(event.oldURL).hash;
+        if (oldHash && !oldHash.startsWith("#login")) {
+            returnHash = oldHash;
+        }
+    });
+
     watchRenderedForms();
     updateAuthUi();
     fillAuthorFields();
 
-    try {
-        await loadGoogleScript();
-
+    googleReady = loadGoogleScript().then(() => {
         window.google.accounts.id.initialize({
             client_id: GOOGLE_CLIENT_ID,
             callback: handleCredentialResponse,
             auto_select: false
         });
+    });
 
-        window.google.accounts.id.renderButton(signInBox, {
-            type: "standard",
-            theme: "outline",
-            size: "medium",
-            text: "signin_with"
-        });
-    } catch (error) {
-        console.error(error);
-        document.getElementById("google-user-status").textContent =
-            "Google Sign-In could not be loaded.";
-    }
+    // login page may already be open (page opened directly on #login)
+    renderGoogleButton();
 }

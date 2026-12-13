@@ -9,56 +9,75 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Delicious+Handrawn&display=swap" rel="stylesheet">
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital@0;1&display=swap" rel="stylesheet">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
     <title>The Best Teams in La Liga</title>
 </head>
 <body>
+
+    <!-- animated background -->
+    <div class="background" aria-hidden="true">
+        <span class="background-glow background-glow-first"></span>
+        <span class="background-glow background-glow-second"></span>
+        <span class="background-grid"></span>
+        <span class="background-pitch"></span>
+    </div>
+
     <div class="container-main">
 
-        <header class="header">
-          <div class="container">
-            <div class="header-main">
-                <h1 class="header"><a  href="#welcome">Blog La Liga</a></h1>
-                <!--<svg data-name="Capa 2" viewBox="0 0 400 113.56" xmlns="http://www.w3.org/2000/svg"><path d="M177.09 70.45v12.3H148.7l-5.68-6.41c-.95-1.05-1.47-2.52-1.47-3.89V21.66h12.72v48.79h22.82Zm96.84 0v12.3h-28.39l-5.68-6.41c-.95-1.05-1.47-2.52-1.47-3.89V21.66h12.72v48.79h22.82Zm7.15-48.79h12.72v61.09h-12.72zm-59.3 17.56-3.37-13.25c-.63-2.52-2.94-4.31-5.57-4.31h-14.82l-4.52 17.56-9.57 37.54c-.21.84-.32 1.68-.32 2.52v3.47h11.36l2.42-9.25 18.93-9.04 4.73 18.29h10.62v-5.57l-9.88-37.96Zm-21.34 22.4 5.78-22.5 1.79-6.94 1.79 6.94 5.78 22.5h-15.14Zm189.78-22.4-3.36-13.25c-.63-2.52-2.94-4.31-5.57-4.31h-14.83l-4.52 17.56-9.67 37.54c-.21.84-.32 1.68-.32 2.52v3.47h11.36l2.42-9.25 18.93-9.04 4.73 18.29h10.62v-5.57l-9.78-37.96Zm-21.45 22.4 5.78-22.5 1.79-6.94 1.79 6.94 5.78 22.5h-15.14Zm-20.92-.95v3.05c0 10.83-8.73 19.56-19.56 19.56h-5.89c-2.42 0-4.73-.42-6.83-1.26-7.46-2.73-12.72-9.99-12.72-18.29v-22.4c0-.74 0-1.47.11-2.1.84-7.47 5.78-13.67 12.62-16.19 2.1-.84 4.42-1.26 6.83-1.26h5.89c10.09 0 18.4 7.68 19.45 17.45h-12.41v-1.47c0-2.42-1.89-4.31-4.31-4.31h-11.14c-2.42 0-4.31 1.89-4.31 4.31v29.33c0 2.42 1.89 4.31 4.31 4.31h11.14c2.42 0 4.31-1.89 4.31-4.31V59.2h-10.73V47.11h14.72l.21.21 5.36 5.78c1.9 2 2.95 4.73 2.95 7.57Zm-322.8-6.2h25.34L11.8 74.03l-.31-.53-8.41-11.15c-4-5.26-4.1-12.51-.32-17.88L34.52 0h29.33l-38.8 54.47Zm32.91 36.17h29.65L42.4 113.56l-.21-.32-9.99-13.14c-4-5.15-4.1-12.3-.32-17.66L89.3 0h31.86L57.97 90.64Z" style="fill:#ff4b44" data-name="Capa 1"/></svg>
-            --><div class="google-auth">
-                    <div id="google-signin"></div>
-                        <p id="google-user-status">Signed in</p>
-                        <button id="google-signout" type="button" hidden>Sign out</button>
+        <header class="header" id="header">
+            <div class="container">
+                <div class="header-main">
+                    <h1 class="header-title">
+                        <a class="header-logo" href="#welcome">
+                            <span class="header-logo-top">BLOG</span>
+                            <span class="header-logo-bottom">LA LIGA</span>
+                        </a>
+                    </h1>
+
+                    <nav class="header-nav">
+                        <div id="menuIts" class="menu">
+                            <a class="menu-link" href="#welcome">Welcome</a>
+                            <a class="menu-link" href="#articles">Articles</a>
+                            <a class="menu-link" href="#artInsert">Add article</a>
+                            <a class="menu-link" href="#opinions">Opinions</a>
+                            <a class="menu-link" href="#addOpinion">Add opinion</a>
+                        </div>
+                    </nav>
+
+                    <div class="header-auth">
+                        <a id="header-login" class="header-login" href="#login">
+                            <svg class="header-login-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2.25c-4.1 0-8.25 2.06-8.25 5.25 0 .83.67 1.5 1.5 1.5h13.5c.83 0 1.5-.67 1.5-1.5 0-3.19-4.15-5.25-8.25-5.25Z"/></svg>
+                            Sign in
+                        </a>
+
+                        <div id="header-user" class="header-user" hidden>
+                            <a class="header-user-info" href="#login">
+                                <span id="header-user-avatar" class="avatar"></span>
+                                <span id="header-user-name" class="header-user-name"></span>
+                            </a>
+                            <button id="google-signout" class="header-logout" type="button">Log out</button>
+                        </div>
+                    </div>
+
+                    <button id="menuTitle" class="header-burger" type="button" aria-label="Open menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
                 </div>
             </div>
-          </div>
         </header>
 
         <main class="main">
-            <div class="container" >
-                <div class="main-block header-menu">
-                    <h2  id="menuTitle" class="main-header">Menu</h2>
-                    <div id="menuIts" class="menu mnHide">
-                        <a href="#welcome">Welcome!</a>
-                        <a href="#articles">Articles</a>
-                        <a href="#artInsert">Add article</a>
-                        <a href="#opinions">Visitor opinions</a>
-                        <a href="#addOpinion">Add your opinion</a>
-                    </div>
-                </div>
-            </div>
             <div class="container" id="router-view"></div>
         </main>
 
         <footer class="footer">
             <div class="container">
                 <nav class="footer-main">
-                    <p class="footer-author"><a target="_blank" href="https://github.com/Nomex2008">Oleksandr Borysiuk</a></p>
-                    <p class="footer-year"><a href="#welcome">main @2026</a></p>
+                    <a class="footer-logo" href="#welcome"><span>BLOG</span> LA LIGA</a>
+                    <p class="footer-year">@2026 · <a target="_blank" href="https://github.com/Nomex2008">Oleksandr Borysiuk</a></p>
                     <p class="footer-gmail"><a href="mailto:alexboris1004@gmail.com">alexboris1004@gmail.com</a></p>
                 </nav>
             </div>
@@ -69,354 +88,426 @@
 
     <!-- Welcome page -->
     <script id="template-welcome" type="text/template">
-        <section  class="main-block">
-            <h2 class="main-header">The Best Teams in La Liga</h2>
+        <section class="hero">
+            <div class="badge reveal">
+                <span class="badge-text">Spanish football blog</span>
+            </div>
 
-            <p class="main-text">
+            <h2 class="hero-title reveal">The Best Teams<br>in <span>La Liga</span></h2>
+
+            <p class="hero-text reveal">
                 Welcome to my blog about Spanish football and the most famous
-                teams in La Liga.
+                teams in La Liga. Explore Real Madrid, FC Barcelona, Atlético Madrid
+                and other strong teams – their history, achievements, playing styles
+                and rivalries.
             </p>
 
-            <p class="main-text">
-                Explore Real Madrid, FC Barcelona, Atlético Madrid and other
-                strong teams in Spanish football. Discover their history,
-                achievements, playing styles and rivalries.
-            </p>
+            <div class="hero-buttons reveal">
+                <a class="button" href="#articles">Read articles</a>
+                <a class="button button-ghost" href="#addOpinion">Share your opinion</a>
+            </div>
         </section>
 
-        <section class="main-block">
-            <h2 class="main-header">Featured topics</h2>
+        <section class="section">
+            <div class="section-head reveal">
+                <h2 class="section-title">Featured topics</h2>
+            </div>
 
-            <ul>
-                <li>Real Madrid</li>
-                <li>FC Barcelona</li>
-                <li>Atlético Madrid</li>
-                <li>El Clásico</li>
-            </ul>
+            <div class="cards">
+                <article class="card reveal">
+                    <div class="card-name">Founded 1902 </div>
+                    <h3 class="card-title">Real Madrid</h3>
+                    <p class="card-text">The most successful club in European competitions, playing at the Santiago Bernabéu.</p>
+                </article>
 
-            <p class="main-text">
-                Use the menu to browse server articles or share your opinion.
-            </p>
+                <article class="card reveal">
+                    <div class="card-name">Founded 1899</div>
+                    <h3 class="card-title">FC Barcelona</h3>
+                    <p class="card-text">“Més que un club” – famous for La Masia academy and possession football.</p>
+                </article>
+
+                <article class="card reveal">
+                    <div class="card-name">Founded 1903</div>
+                    <h3 class="card-title">Atlético Madrid</h3>
+                    <p class="card-text">Defensive discipline, fighting spirit and the Metropolitano stadium.</p>
+                </article>
+
+                <article class="card reveal">
+                    <div class="card-name">The rivalry</div>
+                    <h3 class="card-title">El Clásico</h3>
+                    <p class="card-text">Real Madrid vs. FC Barcelona – one of the most watched matches in the world.</p>
+                </article>
+            </div>
         </section>
     </script>
 
     <!-- Articles loaded from the server -->
-    
     <script id="template-articles" type="text/template">
-        <section class="main-block">
-            <h2 class="main-header">The Best Teams in La Liga</h2>
+        <section class="section">
+            <div class="section-head section-head-row reveal">
+                <div>
+                    <div class="badge">
+                        <span class="badge-text">From the server</span>
+                    </div>
+                    <h2 class="section-title">The Best Teams in La Liga</h2>
+                </div>
+                <a class="button" href="#artInsert">+ Add article</a>
+            </div>
 
-            {{#articles}}
-            <article class="main-block">
-                <h3 class="main-header">
-                    <a class="articles-link" href="{{detailLink}}">{{title}}</a>
-                </h3>
+            <div class="articles-grid">
+                {{#articles}}
+                <article class="article-card reveal">
+                    <a class="article-card-image" href="{{detailLink}}">
+                        {{#imageLink}}
+                        <img src="{{imageLink}}" alt="{{title}}" loading="lazy">
+                        {{/imageLink}}
+                        {{^imageLink}}
+                        <span class="article-card-placeholder">LL</span>
+                        {{/imageLink}}
+                    </a>
 
-                {{#description}}
-                <p class="main-text"><em>{{description}}</em></p>
-                {{/description}}
+                    <div class="article-card-body">
+                        <div class="article-meta">
+                            <span class="avatar avatar-small">{{authorInitial}}</span>
+                            <span>{{author}}</span>
+                            {{#dateFormatted}}
+                            <span class="article-meta-dot"></span>
+                            <span>{{dateFormatted}}</span>
+                            {{/dateFormatted}}
+                        </div>
 
-                {{#imageLink}}
-                <figure>
-                    <img src="{{imageLink}}" alt="{{title}}">
-                </figure>
-                {{/imageLink}}
+                        <h3 class="article-card-title">
+                            <a class="articles-link" href="{{detailLink}}">{{title}}</a>
+                        </h3>
 
-                <div class="main-text">{{{content}}}</div>
+                        {{#description}}
+                        <p class="article-card-description">{{description}}</p>
+                        {{/description}}
 
+                        <div class="article-card-content">{{{content}}}</div>
 
-                <p class="main-text">Author: {{author}}</p>
-            </article>
-            {{/articles}}
+                        <a class="article-card-more" href="{{detailLink}}">Read more <span>→</span></a>
+                    </div>
+                </article>
+                {{/articles}}
+            </div>
 
             {{^articles}}
-            <p class="main-text">
-                No articles found. Add your articles to the TUKE server with
-                the tag laLigaBlog2026.
-            </p>
+            <div class="empty reveal">
+                <p class="empty-title">No articles found</p>
+                <p class="empty-text">Add your articles to the TUKE server with the tag la-liga-project-2026.</p>
+            </div>
             {{/articles}}
 
-            <nav class="pagination">
+            <nav class="pagination reveal">
                 {{#previousPage}}
-                <a href="#articles/{{previousOffset}}">Previous</a>
+                <a class="button button-ghost" href="#articles/{{previousOffset}}">← Previous</a>
                 {{/previousPage}}
 
                 {{#nextPage}}
-                <a href="#articles/{{nextOffset}}">Next</a>
+                <a class="button button-ghost pagination-next" href="#articles/{{nextOffset}}">Next →</a>
                 {{/nextPage}}
             </nav>
         </section>
     </script>
 
-    <!--article-page-->
-    
+    <!-- Article page -->
     <script id="template-article" type="text/template">
-        <section class="main-block">
-            <article class="main-block">
-                <h2 class="main-header">{{title}}</h2>
+        <section class="section">
+            <a class="back-link reveal" href="{{backLink}}">← Back to articles</a>
 
-                <p class="main-text">Author: {{author}}</p>
+            <article class="article reveal">
+                <div class="article-head">
+                    <h2 class="article-title">{{title}}</h2>
+
+                    <div class="article-meta">
+                        <span class="avatar avatar-small">{{authorInitial}}</span>
+                        <span>{{author}}</span>
+                        {{#dateFormatted}}
+                        <span class="article-meta-dot"></span>
+                        <span>{{dateFormatted}}</span>
+                        {{/dateFormatted}}
+                    </div>
+                </div>
 
                 {{#imageLink}}
-                <figure>
+                <figure class="article-image">
                     <img src="{{imageLink}}" alt="{{title}}">
                 </figure>
                 {{/imageLink}}
 
-                <div class="main-text">{{{content}}}</div>
+                <div class="article-content">{{{content}}}</div>
 
-                {{#tags}}
-                <p class="main-text">Keywords: {{tags}}</p>
-                {{/tags}}
+                {{#hasTags}}
+                <div class="tags">
+                    <span class="tags-title">Keywords:</span>
+                    {{#tagList}}
+                    <span class="tag">{{.}}</span>
+                    {{/tagList}}
+                </div>
+                {{/hasTags}}
+
+                <nav class="article-actions">
+                    <a class="button button-ghost" href="{{backLink}}">Back</a>
+                    <a class="button button-ghost" href="{{editLink}}">Edit</a>
+                    <a class="button button-danger" href="{{deleteLink}}">Delete</a>
+                </nav>
             </article>
 
-            <nav class="pagination">
-                <a href="{{backLink}}">Back</a>
-                <a href="{{editLink}}">Edit</a>
-                <a href="{{deleteLink}}">Delete</a>
-            </nav>
+            <section class="comments reveal">
+                <div class="comments-head">
+                    <h2 class="section-title">Comments</h2>
+                    <a class="button" href="{{addCommentLink}}">+ Add comment</a>
+                </div>
 
-            <section class="main-block">
-                <h2 class="main-header">Comments</h2>
+                {{#showCommentForm}}
+                <form id="commentForm" class="form form-comment">
+                    <h3 class="form-title">Add a comment</h3>
 
-                {{#comments}}
-                <article class="visitor-opinion">
-                    <h3>{{author}}</h3>
-                    <p>{{text}}</p>
-                    {{#dateCreated}}
-                    <p><small>{{dateCreated}}</small></p>
-                    {{/dateCreated}}
-                </article>
-                {{/comments}}
+                    <div class="form-group">
+                        <label for="commentAuthor">Name:</label>
+                        <input type="text" id="commentAuthor" name="commentAuthor" maxlength="100" placeholder="Your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="commentText">Comment:</label>
+                        <textarea id="commentText" name="commentText" rows="5" placeholder="What do you think?" required></textarea>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="button">Send comment</button>
+                        <a class="button button-ghost" href="#article/{{id}}/{{listOffset}}/{{totalCount}}/0">Cancel</a>
+                    </div>
+                </form>
+                {{/showCommentForm}}
+
+                <div class="comments-list">
+                    {{#comments}}
+                    <article class="comment reveal">
+                        <div class="comment-head">
+                            <h3 class="comment-author">{{author}}</h3>
+                            {{#dateCreated}}
+                            <small class="comment-date">{{dateCreated}}</small>
+                            {{/dateCreated}}
+                        </div>
+                        <p class="comment-text">{{text}}</p>
+                    </article>
+                    {{/comments}}
+                </div>
 
                 {{^hasComments}}
-                <p class="main-text">No comments yet. Be the first!</p>
+                <div class="empty">
+                    <p class="empty-text">No comments yet. Be the first!</p>
+                </div>
                 {{/hasComments}}
 
                 <nav class="pagination">
                     {{#previousCommentsPage}}
-                    <a href="{{previousCommentsLink}}">Previous comments</a>
+                    <a class="button button-ghost" href="{{previousCommentsLink}}">← Previous comments</a>
                     {{/previousCommentsPage}}
 
                     {{#nextCommentsPage}}
-                    <a href="{{nextCommentsLink}}">Next comments</a>
+                    <a class="button button-ghost pagination-next" href="{{nextCommentsLink}}">Next comments →</a>
                     {{/nextCommentsPage}}
                 </nav>
-
-                <p>
-                    <a class="linkAsButton" href="{{addCommentLink}}">
-                        Add Comment
-                    </a>
-                </p>
-
-                {{#showCommentForm}}
-                <section class="main-block">
-                    <h3 class="main-header">Add a comment</h3>
-
-                    <form id="commentForm" class="form">
-                        <div class="form-group">
-                            <label for="commentAuthor">Name:</label>
-                            <input
-                                type="text"
-                                id="commentAuthor"
-                                name="commentAuthor"
-                                maxlength="100"
-                                required
-                            >
-                        </div>
-
-                        <div class="form-group">
-                            <label for="commentText">Comment:</label>
-                            <textarea
-                                id="commentText"
-                                name="commentText"
-                                rows="5"
-                                required
-                            ></textarea>
-                        </div>
-
-                        <div class="form-buttons">
-                            <button type="submit">Send comment</button>
-                            <a
-                                class="linkAsButton"
-                                href="#article/{{id}}/{{listOffset}}/{{totalCount}}/0"
-                            >Cancel</a>
-                        </div>
-                    </form>
-                </section>
-                {{/showCommentForm}}
             </section>
         </section>
     </script>
 
-    <!--article-edit-->
-    
+    <!-- Add / edit article -->
     <script id="template-article-form" type="text/template">
-        <section class="main-block">
-            <h2 class="main-header">{{formTitle}}</h2>
+        <section class="section">
+            <a class="back-link reveal" href="{{backLink}}">← Back</a>
 
-            <form id="articleForm" class="form">
-                <div class="form-group">
-                    <label for="author">Author:</label>
-                    <input
-                        type="text"
-                        id="author"
-                        name="author"
-                        value="{{author}}"
-                        maxlength="100"
-                        placeholder="Article author"
-                    >
-                </div>
+            <form id="articleForm" class="form reveal">
+                <h2 class="form-title">{{formTitle}}</h2>
 
-                <div class="form-group">
-                    <label for="title">Title:</label>
-                    <input
-                        type="text"
-                        id="title"
-                        name="title"
-                        value="{{title}}"
-                        maxlength="100"
-                        pattern="\S[\S\s]*"
-                        placeholder="Article title"
-                        required
-                    >
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="author">Author:</label>
+                        <input type="text" id="author" name="author" value="{{author}}" maxlength="100" placeholder="Article author">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="title">Title:</label>
+                        <input type="text" id="title" name="title" value="{{title}}" maxlength="100" pattern="\S[\S\s]*" placeholder="Article title" required>
+                    </div>
                 </div>
 
                 <div class="form-group">
                     <label for="imageLink">Image URL:</label>
-                    <input
-                        type="url"
-                        id="imageLink"
-                        name="imageLink"
-                        value="{{imageLink}}"
-                        placeholder="https://example.com/image.jpg"
-                    >
+                    <input type="url" id="imageLink" name="imageLink" value="{{imageLink}}" placeholder="https://example.com/image.jpg">
                 </div>
 
                 <div class="form-group">
                     <label for="content">Article content:</label>
-                    <textarea
-                        id="content"
-                        name="content"
-                        rows="10"
-                        required
-                        placeholder="Write the full article..."
-                    >{{content}}</textarea>
+                    <textarea id="content" name="content" rows="10" required placeholder="Write the full article...">{{content}}</textarea>
                 </div>
 
                 <div class="form-group">
                     <label for="tags">Keywords:</label>
-                    <input
-                        type="text"
-                        id="tags"
-                        name="tags"
-                        value="{{tags}}"
-                        placeholder="La Liga, football, Spanish football"
-                    >
+                    <input type="text" id="tags" name="tags" value="{{tags}}" placeholder="La Liga, football, Spanish football">
                 </div>
 
                 <div class="form-buttons">
-                    <button type="submit">{{submitBtTitle}}</button>
-                    <button type="reset"><a href="{{backLink}}" class="linkAsButton">Back</a></button>
+                    <button type="submit" class="button">{{submitBtTitle}}</button>
+                    <a href="{{backLink}}" class="button button-ghost">Back</a>
                 </div>
             </form>
-
-            <footer>
-                
-            </footer>
         </section>
     </script>
 
     <!-- Error while loading articles -->
     <script id="template-articles-error" type="text/template">
-        <section class="main-block">
-            <h2 class="main-header">Articles could not be loaded</h2>
-            <p class="main-text">{{errMessage}}</p>
+        <section class="section">
+            <div class="empty empty-error reveal">
+                <p class="empty-title">Articles could not be loaded</p>
+                <p class="empty-text">{{errMessage}}</p>
+                <a class="button button-ghost" href="#welcome">Back to home</a>
+            </div>
+        </section>
+    </script>
+
+    <!-- Login page -->
+    <script id="template-login" type="text/template">
+        <section class="login">
+            <div class="login-card reveal">
+                <div class="badge">
+                    <span class="badge-text">Google account</span>
+                </div>
+
+                <div id="login-signed-out" class="login-state">
+                    <h2 class="login-title">Welcome back</h2>
+                    <p class="login-subtitle">
+                        Sign in with Google and your name will be filled in automatically
+                        when you add articles, comments and opinions.
+                    </p>
+
+                    <div class="login-google-wrap">
+                        <div id="google-signin" class="login-google"></div>
+                    </div>
+
+                    <div class="login-divider"><span>why sign in?</span></div>
+
+                    <ul class="login-list">
+                        <li>Author name filled in automatically</li>
+                        <li>Email filled in the opinion form</li>
+                        <li>You can still edit every field</li>
+                    </ul>
+                </div>
+
+                <div id="login-signed-in" class="login-state" hidden>
+                    <div class="login-user">
+                        <span id="login-user-avatar" class="avatar avatar-large"></span>
+                        <div>
+                            <p id="login-user-name" class="login-user-name"></p>
+                            <p id="login-user-email" class="login-user-email"></p>
+                        </div>
+                    </div>
+
+                    <p class="login-subtitle">You are signed in. Your name will appear in all forms.</p>
+
+                    <div class="login-buttons">
+                        <a id="login-continue" class="button" href="#articles">Continue</a>
+                        <button id="login-signout" class="button button-ghost" type="button">Log out</button>
+                    </div>
+                </div>
+
+                <p id="google-user-status" class="login-status"></p>
+            </div>
         </section>
     </script>
 
     <!-- Visitor opinions -->
     <script id="template-opinions" type="text/template">
-        <section class="main-block">
-            <h2 class="main-header">Visitor opinions</h2>
+        <section class="section">
+            <div class="section-head section-head-row reveal">
+                <h2 class="section-title">Visitor opinions</h2>
+                <a class="button" href="#addOpinion">+ Add opinion</a>
+            </div>
 
-            {{#.}}
-            <article class="visitor-opinion">
-                <h3>{{name}}</h3>
+            <div class="opinions-grid">
+                {{#.}}
+                <article class="visitor-opinion reveal">
+                    <div class="visitor-opinion-head">
+                        <h3>{{name}}</h3>
+                        {{#favoriteTeam}}<span class="tag">{{favoriteTeam}}</span>{{/favoriteTeam}}
+                    </div>
 
-                <p><strong>Email:</strong> {{email}}</p>
-                <p><strong>Favorite team:</strong> {{favoriteTeam}}</p>
-                <p><strong>Opinion:</strong> {{opinion}}</p>
-                <p><strong>Keywords:</strong> {{keywords}}</p>
-                <p>{{willReturnMessage}}</p>
-                <p><small>{{createdDate}}</small></p>
+                    <p class="visitor-opinion-text">“{{opinion}}”</p>
 
-                {{#image}}
-                <img src="{{image}}" alt="Image shared by {{name}}">
-                {{/image}}
-            </article>
-            {{/.}}
+                    {{#image}}
+                    <img src="{{image}}" alt="Image shared by {{name}}">
+                    {{/image}}
+
+                    <p><strong>Email:</strong> {{email}}</p>
+                    <p><strong>Keywords:</strong> {{keywords}}</p>
+                    <p>{{willReturnMessage}}</p>
+                    <p><small>{{createdDate}}</small></p>
+                </article>
+                {{/.}}
+            </div>
 
             {{^.}}
-            <p class="main-text">No opinions yet. Be the first to share yours!</p>
+            <div class="empty reveal">
+                <p class="empty-text">No opinions yet. Be the first to share yours!</p>
+            </div>
             {{/.}}
         </section>
     </script>
 
     <!-- Add opinion form -->
     <script id="template-addOpinion" type="text/template">
-        <section class="main-block">
-            <h2 class="main-header">Share Your Opinion</h2>
+        <section class="section">
+            <form id="opnFrm" class="form reveal">
+                <h2 class="form-title">Share Your Opinion</h2>
 
-            <form id="opnFrm" class="form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nameElm">Name:</label>
+                        <input type="text" id="nameElm" name="name" maxlength="50" placeholder="Your name" required>
+                    </div>
 
-                <div class="form-group">
-                    <label for="nameElm">Name:</label>
-                    <input type="text" id="nameElm" name="name"
-                        maxlength="50" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="email">Email:</label>
-                    <input type="email" id="email" name="email" required>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                    </div>
                 </div>
 
                 <div class="form-group">
                     <label for="image">Image URL:</label>
-                    <input type="url" id="image" name="image">
+                    <input type="url" id="image" name="image" placeholder="https://example.com/photo.jpg">
                 </div>
 
                 <fieldset class="form-fieldset">
                     <legend>Which team do you support?</legend>
 
-                    <div class="form-radio">
-                        <input type="radio" id="real-madrid"
-                            name="favorite-team" value="Real Madrid" required>
-                        <label for="real-madrid">Real Madrid</label>
-                    </div>
+                    <div class="form-teams">
+                        <div class="form-radio">
+                            <input type="radio" id="real-madrid" name="favorite-team" value="Real Madrid" required>
+                            <label for="real-madrid">Real Madrid</label>
+                        </div>
 
-                    <div class="form-radio">
-                        <input type="radio" id="barcelona"
-                            name="favorite-team" value="FC Barcelona">
-                        <label for="barcelona">FC Barcelona</label>
-                    </div>
+                        <div class="form-radio">
+                            <input type="radio" id="barcelona" name="favorite-team" value="FC Barcelona">
+                            <label for="barcelona">FC Barcelona</label>
+                        </div>
 
-                    <div class="form-radio">
-                        <input type="radio" id="atletico"
-                            name="favorite-team" value="Atlético Madrid">
-                        <label for="atletico">Atlético Madrid</label>
+                        <div class="form-radio">
+                            <input type="radio" id="atletico" name="favorite-team" value="Atlético Madrid">
+                            <label for="atletico">Atlético Madrid</label>
+                        </div>
                     </div>
                 </fieldset>
 
-                <div class="form-group">
+                <div class="form-group form-check">
                     <input type="checkbox" id="willReturnElm" name="willReturn">
                     <label for="willReturnElm">I will return to this page.</label>
                 </div>
 
                 <div class="form-group">
                     <label for="keywords">Keywords:</label>
-                    <input type="text" id="keywords" name="keywords"
-                        list="la-liga-keywords">
+                    <input type="text" id="keywords" name="keywords" list="la-liga-keywords" placeholder="El Clásico, Football">
 
                     <datalist id="la-liga-keywords">
                         <option value="La Liga">
@@ -431,18 +522,17 @@
 
                 <div class="form-group">
                     <label for="opnElm">Your opinion:</label>
-                    <textarea id="opnElm" name="opinion" rows="6"
-                            required></textarea>
+                    <textarea id="opnElm" name="opinion" rows="6" placeholder="Write what you think..." required></textarea>
                 </div>
 
                 <div class="form-buttons">
-                    <button type="submit">Send</button>
-                    <button type="reset">Reset</button>
+                    <button type="submit" class="button">Send</button>
+                    <button type="reset" class="button button-ghost">Reset</button>
                 </div>
             </form>
         </section>
     </script>
-    
-    <script  type="module" src="./js/index.js"></script>
+
+    <script type="module" src="./js/index.js"></script>
 </body>
 </html>
