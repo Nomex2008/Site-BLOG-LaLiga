@@ -10,8 +10,8 @@ const AUTHOR_FIELDS = {
 
 window.currentGoogleUser = loadStoredUser();
 
-let googleReady = null;          // Promise, resolved when the Google script is initialised
-let returnHash = "#articles";    // where "Continue" on the login page leads
+let googleReady = null;         
+let returnHash = "#articles";    
 
 function loadStoredUser() {
     try {
@@ -29,8 +29,6 @@ function fillAuthorFields() {
 
     Object.entries(AUTHOR_FIELDS).forEach(([fieldId, property]) => {
         const field = document.getElementById(fieldId);
-
-        // fill every newly rendered form once, the user can still change it
         if (field && user[property] && !field.dataset.googleFilled) {
             field.value = user[property];
             field.dataset.googleFilled = "true";
@@ -38,7 +36,6 @@ function fillAuthorFields() {
     });
 }
 
-// Forms are rendered by the router into #router-view -> watch for new forms.
 function watchRenderedForms() {
     const routerView = document.getElementById("router-view");
     if (!routerView) return;

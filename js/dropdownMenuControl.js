@@ -6,9 +6,9 @@ export default class DropdownMenuControl {
 
     /**
      * Dropdown menu handler constructor with initialisation
-     * @param menuItemsElmId - id of a html element with the items of the menu
-     * @param menuTitleElmId - id of a html element with the title of the menu
-     * @param showCssClass  - name of a class to be assigned to the html element with the items of the menu when displayed
+     * @param menuItemsElmId 
+     * @param menuTitleElmId 
+     * @param showCssClass  
      */
     constructor(menuItemsElmId, menuTitleElmId, showCssClass) {
         this.menuItemsElm = document.getElementById(menuItemsElmId);
@@ -20,16 +20,9 @@ export default class DropdownMenuControl {
         this.menuTitleElm.addEventListener("click", event => this.displayOrHideMenu(event));
     }
 
-    /**
-     * displays or hides the html element with the items of the menu
-     */
     displayOrHideMenu(){
             this.menuItemsElm.classList.toggle(this.showCssClass);
     }
-
-    /**
-     * hides the html element with the items of the menu
-     */
     hideMenu(event) {
         if(!event.target.matches(this.menuSelector)){
             const menuClElmCList=this.menuItemsElm.classList;
